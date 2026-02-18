@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vintage Vogue</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1542062703-3c72a547af74') no-repeat center center/cover;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    header h1 {
+      font-size: 4rem;
+    }
+
+    .section-title {
+      margin: 60px 0 30px;
+      text-align: center;
+      font-size: 2.5rem;
+    }
+
+    .card img {
+      height: 300px;
+      object-fit: cover;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Vintage Vogue</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#collection">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="home">
+    <div class="text-center">
+      <h1>Welcome to Vintage Vogue</h1>
+      <p class="lead">Timeless Fashion for the Modern Soul</p>
+    </div>
+  </header>
+
+  <!-- Collection Section -->
+  <section id="collection" class="container">
+    <h2 class="section-title">Featured Collection</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1520975698519-2a9d5b191b68" class="card-img-top" alt="Vintage Dress">
+          <div class="card-body">
+            <h5 class="card-title">Classic Summer Dress</h5>
+            <p class="card-text">Lightweight, breezy and beautifully vintage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1619283726643-013289f7dc2d" class="card-img-top" alt="Jacket">
+          <div class="card-body">
+            <h5 class="card-title">Retro Leather Jacket</h5>
+            <p class="card-text">Bring back the bold 80s with this iconic piece.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1514995428455-447d4443fa7f" class="card-img-top" alt="Accessories">
+          <div class="card-body">
+            <h5 class="card-title">Vintage Accessories</h5>
+            <p class="card-text">Complete your look with these timeless pieces.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-light py-5">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="text-center w-75 mx-auto">
+        At Vintage Vogue, we believe fashion is more than just clothing—it's a statement, a story, and a reflection of timeless elegance.
+        Our collections are inspired by classic designs and brought to life with a modern twist. Whether you're looking for something subtle or bold,
+        we have a vintage-inspired look just for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container py-5">
+    <h2 class="section-title">Contact Us</h2>
+    <form onsubmit="handleSubmit(event)">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="msg" class="form-label">Message</label>
+        <textarea class="form-control" id="msg" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Vintage Vogue. All rights reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS + JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("Thank you for contacting Vintage Vogue!");
+      document.getElementById("name").value = '';
+      document.getElementById("email").value = '';
+      document.getElementById("msg").value = '';
+    }
+  </script>
+</body>
+</html>

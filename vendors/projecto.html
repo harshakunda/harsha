@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<head>
+  <title>Expense Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f5f7fa;
+    }
+    .card {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .transaction.income {
+      color: green;
+    }
+    .transaction.expense {
+      color: red;
+    }
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #dc3545;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="text-center mb-4">
+          <h2> Expense Tracker</h2>
+        </div>
+        <div class="card mb-3">
+          <div class="card-body text-center">
+            <h4>Balance</h4>
+            <h2 id="balance">₹0</h2>
+            <div class="row mt-3">
+              <div class="col">
+                <h6>Income</h6>
+                <p class="text-success" id="income">₹0</p>
+              </div>
+              <div class="col">
+                <h6>Expense</h6>
+                <p class="text-danger" id="expense">₹0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5>Add New Transaction</h5>
+            <form id="transactionForm">
+              <div class="mb-2">
+                <input type="text" id="text" class="form-control" placeholder="Enter description" required>
+              </div>
+              <div class="mb-2">
+                <input type="number" id="amount" class="form-control" placeholder="Enter amount (positive or negative)" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Add Transaction</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h5>Transaction History</h5>
+            <ul id="transactionList" class="list-group mt-3"></ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+    const balanceEl = document.getElementById('balance');
+    const incomeEl = document.getElementById('income');
+    const expenseEl = document.getElementById('expense');
+    const transactionList = document.getElementById('transactionList');
+    const transactionForm = document.getElementById('transactionForm');
+    const textInput = document.getElementById('text');
+    const amountInput = document.getElementById('amount');
+
+    let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+    function updateUI() {
+      transactionList.innerHTML = '';
+      let income = 0, expense = 0;
+
+      transactions.forEach((transaction, index) => {
+        const sign = transaction.amount >= 0 ? '+' : '-';
+        const type = transaction.amount >= 0 ? 'income' : 'expense';
+
+        if (transaction.amount >= 0) income += transaction.amount;
+        else expense += Math.abs(transaction.amount);
+
+        const li = document.createElement('li');
+        li.className = `transaction ${type} list-group-item d-flex justify-content-between align-items-center`;
+        li.innerHTML = `
+          ${transaction.text}
+          <span>
+            ${sign}₹${Math.abs(transaction.amount)}
+            <button class="btn-delete" onclick="removeTransaction(${index})">&times;</button>
+          </span>
+        `;
+        transactionList.appendChild(li);
+      });
+
+      const balance = income - expense;
+      balanceEl.textContent = `₹${balance}`;
+      incomeEl.textContent = `₹${income}`;
+      expenseEl.textContent = `₹${expense}`;
+    }
+
+    function removeTransaction(index) {
+      transactions.splice(index, 1);
+      saveAndUpdate();
+    }
+
+    function saveAndUpdate() {
+      localStorage.setItem('transactions', JSON.stringify(transactions));
+      updateUI();
+    }
+
+    transactionForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const text = textInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+
+      if (text === '' || isNaN(amount)) return;
+
+      transactions.push({ text, amount });
+      textInput.value = '';
+      amountInput.value = '';
+      saveAndUpdate();
+    });
+    updateUI();
+  </script>
+</body>
+</html>
